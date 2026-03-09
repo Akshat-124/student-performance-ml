@@ -1,0 +1,128 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 6 0 R >> >> /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Length 3021 >>
+stream
+BT
+1 0 0 1 50 0 Tm
+/F2 18 Tf
+50 810 Td (App Summary - Student Performance Prediction System) Tj
+1 0 0 1 0 0 Tm
+/F1 9 Tf
+50 792 Td (Evidence source: app.py and repository file listing only.) Tj
+1 0 0 1 0 0 Tm
+/F2 12 Tf
+50 776 Td (What it is) Tj
+1 0 0 1 0 0 Tm
+/F1 10 Tf
+50 762 Td (A Streamlit web app that predicts a student's final score \\(G3\\) using a RandomForestRegressor) Tj
+1 0 0 1 0 0 Tm
+/F1 10 Tf
+50 750 Td (trained from the local student dataset. It also labels performance as Excellent, Average,) Tj
+1 0 0 1 0 0 Tm
+/F1 10 Tf
+50 738 Td (or Needs Improvement.) Tj
+1 0 0 1 0 0 Tm
+/F2 12 Tf
+50 723 Td (Who it's for) Tj
+1 0 0 1 0 0 Tm
+/F1 10 Tf
+50 709 Td (Primary persona: educators or student-support staff who want a quick, interactive) Tj
+1 0 0 1 0 0 Tm
+/F1 10 Tf
+50 697 Td (estimate of student performance.) Tj
+1 0 0 1 0 0 Tm
+/F2 12 Tf
+50 682 Td (What it does) Tj
+1 0 0 1 0 0 Tm
+/F1 10 Tf
+50 668 Td (- Loads student-por.csv \\(semicolon-delimited\\) and removes duplicate rows.) Tj
+1 0 0 1 0 0 Tm
+/F1 10 Tf
+50 656 Td (- Displays the dataset in the app UI for quick inspection.) Tj
+1 0 0 1 0 0 Tm
+/F1 10 Tf
+50 644 Td (- One-hot encodes categorical fields with pandas.get_dummies\\(\\).) Tj
+1 0 0 1 0 0 Tm
+/F1 10 Tf
+50 632 Td (- Uses all encoded features except G3 and trains a random forest model.) Tj
+1 0 0 1 0 0 Tm
+/F1 10 Tf
+50 620 Td (- Collects user inputs for age, study time, absences, G1, and G2.) Tj
+1 0 0 1 0 0 Tm
+/F1 10 Tf
+50 608 Td (- Builds a new encoded student row and predicts final score on button click.) Tj
+1 0 0 1 0 0 Tm
+/F1 10 Tf
+50 596 Td (- Shows both numeric prediction and a performance band by thresholds.) Tj
+1 0 0 1 0 0 Tm
+/F2 12 Tf
+50 581 Td (How it works \\(architecture\\)) Tj
+1 0 0 1 0 0 Tm
+/F1 10 Tf
+50 567 Td (- UI layer: Streamlit components \\(title, dataframe, inputs, button, status messages\\).) Tj
+1 0 0 1 0 0 Tm
+/F1 10 Tf
+50 555 Td (- Data layer: local CSV file \\(student-por.csv\\) loaded with pandas at startup.) Tj
+1 0 0 1 0 0 Tm
+/F1 10 Tf
+50 543 Td (- Preprocessing layer: duplicate removal and one-hot encoding in-memory.) Tj
+1 0 0 1 0 0 Tm
+/F1 10 Tf
+50 531 Td (- Model layer: RandomForestRegressor trained in-process each app run/session.) Tj
+1 0 0 1 0 0 Tm
+/F1 10 Tf
+50 519 Td (- Inference flow: seed from first encoded row, overwrite selected features, predict.) Tj
+1 0 0 1 0 0 Tm
+/F1 10 Tf
+50 507 Td (- External API/database/background services: Not found in repo.) Tj
+1 0 0 1 0 0 Tm
+/F1 10 Tf
+50 495 Td (- Model persistence/versioning/monitoring pipeline: Not found in repo.) Tj
+1 0 0 1 0 0 Tm
+/F2 12 Tf
+50 480 Td (How to run \\(minimal\\)) Tj
+1 0 0 1 0 0 Tm
+/F1 10 Tf
+50 466 Td (- From repo root: pip install streamlit pandas scikit-learn) Tj
+1 0 0 1 0 0 Tm
+/F1 10 Tf
+50 454 Td (- Start the app: streamlit run app.py) Tj
+1 0 0 1 0 0 Tm
+/F1 10 Tf
+50 442 Td (- Open the local Streamlit URL shown in terminal and use the input controls.) Tj
+1 0 0 1 0 0 Tm
+/F1 10 Tf
+50 430 Td (- Dependency lockfile or official setup doc: Not found in repo.) Tj
+1 0 0 1 0 0 Tm
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000321 00000 n 
+0000003393 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+3468
+%%EOF

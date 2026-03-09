@@ -1,0 +1,58 @@
+﻿<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<title>App Summary</title>
+<style>
+  @page { size: A4; margin: 16mm; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: #111827; font-size: 11.2pt; line-height: 1.28; }
+  h1 { font-size: 19pt; margin: 0 0 3mm 0; color: #0f172a; }
+  .sub { font-size: 9pt; color: #64748b; margin-bottom: 4mm; }
+  h2 { font-size: 12pt; color: #0b3b5b; margin: 3.2mm 0 1.4mm; }
+  p { margin: 0 0 1.8mm; }
+  ul { margin: 0.5mm 0 1.5mm 5mm; padding: 0; }
+  li { margin: 0 0 0.9mm; }
+  code { font-family: Consolas, monospace; font-size: 10pt; background: #f8fafc; padding: 0 2px; }
+</style>
+</head>
+<body>
+  <h1>App Summary - Student Performance Prediction System</h1>
+  <div class="sub">Evidence source: <code>app.py</code> and repository file listing only</div>
+
+  <h2>What it is</h2>
+  <p>A Streamlit web app that predicts a student's final score (G3) using a RandomForestRegressor trained from the local student dataset. It also labels the predicted performance as Excellent, Average, or Needs Improvement.</p>
+
+  <h2>Who it's for</h2>
+  <p>Primary persona: educators or student-support staff who want a quick, interactive estimate of student performance.</p>
+
+  <h2>What it does</h2>
+  <ul>
+    <li>Loads <code>student-por.csv</code> (semicolon-delimited) and removes duplicate rows.</li>
+    <li>Displays the dataset in the app UI for quick inspection.</li>
+    <li>One-hot encodes categorical fields with <code>pandas.get_dummies()</code>.</li>
+    <li>Uses all encoded features except <code>G3</code> as inputs and trains a random forest model.</li>
+    <li>Collects user inputs for age, study time, absences, G1, and G2 through form controls.</li>
+    <li>Builds a new encoded student row and predicts final score on button click.</li>
+    <li>Shows both numeric prediction and a performance band based on score thresholds.</li>
+  </ul>
+
+  <h2>How it works (architecture)</h2>
+  <ul>
+    <li>UI layer: Streamlit components (<code>title</code>, <code>dataframe</code>, inputs, button, status messages).</li>
+    <li>Data layer: local CSV file (<code>student-por.csv</code>) loaded with pandas at app startup.</li>
+    <li>Preprocessing layer: duplicate removal and one-hot encoding in-memory.</li>
+    <li>Model layer: <code>RandomForestRegressor</code> trained in-process each app run/session.</li>
+    <li>Inference flow: seed from first encoded row, overwrite selected features, run <code>model.predict()</code>.</li>
+    <li>External API/database/background services: Not found in repo.</li>
+    <li>Model persistence/versioning/monitoring pipeline: Not found in repo.</li>
+  </ul>
+
+  <h2>How to run (minimal)</h2>
+  <ul>
+    <li>From the repo root: <code>pip install streamlit pandas scikit-learn</code>.</li>
+    <li>Start the app: <code>streamlit run app.py</code>.</li>
+    <li>Open the local Streamlit URL shown in terminal and use the input controls to predict.</li>
+    <li>Dependency lockfile or official setup doc: Not found in repo.</li>
+  </ul>
+</body>
+</html>
